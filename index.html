@@ -915,12 +915,12 @@ function buildEventItemCounts(){
     APP.eventItemCounts[it.Event_ID] = (APP.eventItemCounts[it.Event_ID]||0) + 1;
   });
 }
-async function loadSettings()    { APP.settings    = await apiGet("getSettings"); }
-async function loadVendors()     { APP.vendors     = await apiGet("getVendors"); }
-async function loadClients()     { APP.clients     = await apiGet("getClients"); }
-async function loadAllEvents()   { APP.allEvents   = await apiGet("getEvents"); }
-async function loadTasks()       { APP.tasks       = await apiGet("getTasks"); }
-async function loadItemVendors() { APP.itemVendors = await apiGet("getItemVendors"); }
+async function loadSettings()    { const r=await apiGet("getSettings"); if(r&&Object.keys(r).length) APP.settings=r; else showToast("Error: could not refresh settings",2500); }
+async function loadVendors()     { const r=await apiGet("getVendors"); if(Array.isArray(r)) APP.vendors=r; else showToast("Error: could not refresh vendors",2500); }
+async function loadClients()     { const r=await apiGet("getClients"); if(Array.isArray(r)) APP.clients=r; else showToast("Error: could not refresh clients",2500); }
+async function loadAllEvents()   { const r=await apiGet("getEvents"); if(Array.isArray(r)) APP.allEvents=r; else showToast("Error: could not refresh events",2500); }
+async function loadTasks()       { const r=await apiGet("getTasks"); if(Array.isArray(r)) APP.tasks=r; else showToast("Error: could not refresh tasks",2500); }
+async function loadItemVendors() { const r=await apiGet("getItemVendors"); if(Array.isArray(r)) APP.itemVendors=r; else showToast("Error: could not refresh item vendors",2500); }
 
 // -- NAV -------------------------------------------------------
 function switchScreen(name, btn){
