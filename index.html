@@ -769,7 +769,7 @@ async function apiGet(action, params="") {
 }
 async function apiWrite(action, data) {
   try {
-    const r = await fetch(`${API}?action=${action}&d=${encodeURIComponent(JSON.stringify(data))}`);
+    const r = await fetch(`${API}?action=${action}&d=${encodeURIComponent(JSON.stringify(data))}&pin=${encodeURIComponent(pinValue)}`);
     return r.json();
   } catch(e) {
     console.error("apiWrite failed:", action, e.message);
